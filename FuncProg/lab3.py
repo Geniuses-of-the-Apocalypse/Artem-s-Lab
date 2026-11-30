@@ -1,3 +1,5 @@
+# Lab 2+3) 9b5a5dd410d6fcdabd93ff0b48e007fec906482e4b3ca44c5622d482254caa55
+
 from dataclasses import dataclass
 from enum import Enum
 from typing import Generic, TypeVar
