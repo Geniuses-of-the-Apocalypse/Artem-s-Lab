@@ -8,7 +8,7 @@ PRODUCTS = (
 NUMBERS = (11, 4, 7, 3, 19)
 
 #1
-filter_by = lambda key: lambda value: lambda items: tuple (item for item in items if item.get(key) == value)
+filter_by = lambda key: lambda value: lambda items: tuple(item for item in items if item.get(key) == value)
 
 print(filter_by("category")("fruit")(PRODUCTS))
 
