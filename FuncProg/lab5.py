@@ -13,10 +13,10 @@ result = tuple(map(lambda s: f"Имя: {s['name']}, Оценка: {s['grade']}",
 print(result)
 
 #2
-filtered = tuple(filter(lambda s: s["grade"] > 4.0, STUDENTS))
-print(filtered)
+filtered_grade = tuple(filter(lambda s: s["grade"] > 4.0, STUDENTS))
+print(filtered_grade)
 
 #3
-total_age = reduce(lambda acc, s: acc + s["age"], filtered, 0)
-average_age = total_age / len(filtered)
+all_age = reduce(lambda acc, s: acc + s["age"], filtered, 0)
+average_age = all_age / len(filtered)
 print("Средний возраст:", average_age)
