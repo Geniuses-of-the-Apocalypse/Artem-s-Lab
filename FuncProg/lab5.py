@@ -17,6 +17,5 @@ filtered_grade = tuple(filter(lambda s: s["grade"] > 4.0, STUDENTS))
 print(filtered_grade)
 
 #3
-all_age = reduce(lambda acc, s: acc + s["age"], filtered, 0)
-average_age = all_age / len(filtered)
+average_age = reduce(lambda acc, s: acc + s["age"], filtered_grade, 0) / len(filtered_grade)
 print("Средний возраст:", average_age)
