@@ -17,8 +17,8 @@ class OptionalBox:
     def __init__(self, f): self.f = f
     def map(self, f):
         def apply(v): return f(v) if v is not None else None
-        return OptionalBox(lambda: apply(self.val()))
-    def val(self): return self.f()
+        return OptionalBox(lambda: apply(self()))
+    def __call__(self): return self.f()
 
 #3
 def find_order(orders_iter):
@@ -33,5 +33,5 @@ ORDER_2 = find_order(ORDERS)(2).map(get_total)
 ORDER_999 = find_order(ORDERS)(999).map(get_total)
     
 print(TOTAL(ORDERS))
-print(ORDER_2.val())
-print(ORDER_999.val())
+print(ORDER_2())
+print(ORDER_999())
