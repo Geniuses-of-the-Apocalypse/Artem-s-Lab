@@ -23,7 +23,7 @@ class OptionalBox:
 #3
 def find_order(orders_iter):
     return lambda order_id: OptionalBox(
-        lambda: next(filter(lambda order: order["id"] == order_id, orders_iter), None )
+        lambda: next(filter(lambda order: order["id"] == order_id, orders_iter), None)
     )
 
 TOTAL = total(ORDERS)
