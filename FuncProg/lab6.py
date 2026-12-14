@@ -30,6 +30,6 @@ TOTAL = total(ORDERS)
 ORDER_2 = find_order(ORDERS)(2).map(get_total)
 ORDER_999 = find_order(ORDERS)(999).map(get_total)
 
-print(tuple(TOTAL))
-print(ORDER_2())
-print(ORDER_999())
+print(tuple(TOTAL)) #(7473, 946, 8532)
+print(ORDER_2()) #946
+print(ORDER_999()) #None
