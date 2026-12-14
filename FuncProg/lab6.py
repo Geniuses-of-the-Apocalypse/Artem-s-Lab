@@ -9,28 +9,22 @@ def get_total(order):
 
 #1
 def total():
-    def run(orders):
-          return tuple(map(get_total, orders))
+    def run(orders): return tuple(map(get_total, orders))
     return run
 
 #2
 class OptionalBox:
-    def __init__(self, f):
-        self.f = f
+    def __init__(self, f): self.f = f
     def map(self, f):
-        def apply(v):
-            return f(v) if v is not None else None
+        def apply(v): return f(v) if v is not None else None
         return OptionalBox(lambda: apply(self.val()))
-    def val(self):
-        return self.f()
+    def val(self): return self.f()
 
 #3
 def find_order(orders_iter):
     def run(order_id):
-        def matches(order):
-            return order["id"] == order_id
-        def search():
-            return next(filter(matches, orders_iter), None)
+        def matches(order): return order["id"] == order_id
+        def search(): return next(filter(matches, orders_iter), None)
         return OptionalBox(search)
     return run
 
