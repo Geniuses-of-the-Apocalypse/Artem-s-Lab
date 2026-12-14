@@ -10,7 +10,7 @@ def get_total(order):
 #1
 def total():
     def run(orders):
-        return tuple(map(get_total, orders))
+          return tuple(map(get_total, orders))
     return run
 
 #2
@@ -32,7 +32,10 @@ def find_order(orders_iter, order_id):
         return next(filter(matches, orders_iter), None)
     return OptionalBox(search)
 
-#выводы
-print(total()(ORDERS))
-print(find_order(ORDERS, 2).map(get_total).val())
-print(find_order(ORDERS, 999).map(get_total).val())
+TOTAL = total()
+ORDER_2 = find_order(ORDERS, 2).map(get_total)
+ORDER_999 = find_order(ORDERS, 999).map(get_total)
+
+print(TOTAL(ORDERS))
+print(ORDER_2.val())
+print(ORDER_999.val())
